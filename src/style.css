@@ -1,0 +1,86 @@
+:root {
+  --ink: #f2eefc;
+  --dim: #a9a3c2;
+  --night: #0d0c1c;
+  --panel: rgba(18, 16, 36, 0.72);
+  --line: rgba(255, 255, 255, 0.14);
+  --gold: #ffc861;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* The start page: one card, nothing else. */
+.menu {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px;
+  background: radial-gradient(1200px 700px at 50% 40%, #221c44 0%, #0d0c1c 70%);
+}
+.menu h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); font-weight: 700; letter-spacing: -0.01em; }
+.menu p.lead { margin: -14px 0 0; color: var(--dim); font-size: 16px; text-align: center; max-width: 46ch; }
+.cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.card {
+  width: min(360px, 86vw);
+  padding: 22px 22px 20px;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--gold); background: linear-gradient(160deg, rgba(255, 200, 97, 0.12), rgba(255, 255, 255, 0.03)); }
+.card:active { transform: translateY(0) scale(0.99); }
+.card .art { height: 150px; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+.card .art svg { width: 100%; height: 100%; display: block; }
+.card h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
+.card p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.4; }
+.menu .foot { color: var(--dim); font-size: 13px; }
+
+/* A toy fills the window; a thin strip of controls floats on top. */
+.stage { position: relative; height: 100%; }
+.stage canvas { display: block; width: 100%; height: 100%; cursor: none; touch-action: none; }
+.strip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.strip button {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.strip button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+.strip button.on { color: #1b1530; background: var(--gold); }
+.strip .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+@media (max-width: 640px) {
+  .strip { gap: 2px; padding: 4px; }
+  .strip button { padding: 6px 8px; font-size: 13px; }
+}
